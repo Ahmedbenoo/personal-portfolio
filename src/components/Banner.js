@@ -94,7 +94,7 @@ export const Banner = () => {
             <TrackVisibility>
               {({ isVisible }) =>
                 <div className={isVisible ? "" : ""}>
-                  <img src={headerImg} alt="Header Img" />
+                  <img src={headerImg} alt="Portfolio illustration" />
                 </div>}
             </TrackVisibility>
           </Col>

@@ -49,7 +49,7 @@ export const Skills = () => {
               <p>Senior Frontend developer with 4+ years experiance in building <br></br>responsive websites and develop all websites with clean code .</p>
               <div className="col-12 flex">
                 <div className="item">
-                  <img src={img1} className="xxx" />
+                  <img src={img1} className="xxx" alt="img1" />
                   <p>Html5</p>
                 </div>
                 <div className="item">
