@@ -108,7 +108,7 @@ export const Skills = () => {
               <div className="skills-header">
                 <h2>Technical Skills</h2>
                 <p>
-                  Frontend developer with 4+ years of experience building
+                  Frontend developer with 5+ years of experience building
                   responsive, high-quality web applications with clean,
                   maintainable code.
                 </p>
