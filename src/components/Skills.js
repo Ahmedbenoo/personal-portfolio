@@ -1,136 +1,152 @@
-import meter1 from "../assets/img/meter1.svg";
-import img1 from "../assets/img/html-5.png";
-import img2 from "../assets/img/css-3.png";
-import img3 from "../assets/img/bootstrap.png";
-import img4 from "../assets/img/tailwind.svg";
-import img5 from "../assets/img/json.png";
-import img6 from "../assets/img/js.png";
-import img7 from "../assets/img/atom.png";
-import img8 from "../assets/img/redux.png";
-import img9 from "../assets/img/nextdotjs.svg";
-import img10 from "../assets/img/typescript.svg";
-import meter2 from "../assets/img/meter2.svg";
-import meter3 from "../assets/img/meter3.svg";
-import Carousel from 'react-multi-carousel';
-import 'react-multi-carousel/lib/styles.css';
-import arrow1 from "../assets/img/arrow1.svg";
-import arrow2 from "../assets/img/arrow2.svg";
-import colorSharp from "../assets/img/color-sharp.png"
-import "../App.css"
+import {
+  CodeSlash,
+  Phone,
+  Diagram3,
+  CloudDownload,
+  Palette,
+  Tools,
+} from "react-bootstrap-icons";
+import html5 from "../assets/img/html-5.png";
+import css3 from "../assets/img/css-3.png";
+import bootstrap from "../assets/img/bootstrap.png";
+import tailwind from "../assets/img/tailwind.svg";
+import json from "../assets/img/json.png";
+import javascript from "../assets/img/js.png";
+import react from "../assets/img/atom.png";
+import redux from "../assets/img/redux.png";
+import responsiveDesign from "../assets/img/responsive-design.svg";
+import monday from "../assets/img/monday.svg";
+import colorSharp from "../assets/img/color-sharp.png";
+import "../App.css";
+import "animate.css";
+import TrackVisibility from "react-on-screen";
+
+const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons";
+const SIMPLE = "https://cdn.simpleicons.org";
+
+const skillCategories = [
+  {
+    title: "Frontend Core",
+    icon: CodeSlash,
+    skills: [
+      { name: "React.js", icon: react },
+      { name: "Next.js", icon: `${SIMPLE}/nextdotjs/ffffff` },
+      { name: "TypeScript", icon: `${SIMPLE}/typescript/3178C6` },
+      { name: "JavaScript (ES6+)", icon: javascript },
+      { name: "HTML5", icon: html5 },
+      { name: "CSS3", icon: css3 },
+    ],
+  },
+  {
+    title: "Mobile Development",
+    icon: Phone,
+    skills: [
+      { name: "React Native (Basic)", icon: `${DEVICON}/reactnative/reactnative-original.svg` },
+      { name: "Expo Go", icon: `${SIMPLE}/expo/FFFFFF` },
+      { name: "React Navigation", icon: react },
+    ],
+  },
+  {
+    title: "State Management",
+    icon: Diagram3,
+    skills: [
+      { name: "React Context API", icon: react },
+      { name: "Redux Toolkit", icon: redux },
+      { name: "Zustand", icon: `${DEVICON}/zustand/zustand-original.svg` },
+      { name: "TanStack Query", icon: `${SIMPLE}/reactquery/FF4154` },
+    ],
+  },
+  {
+    title: "Data Fetching",
+    icon: CloudDownload,
+    skills: [
+      { name: "RESTful APIs", icon: `${SIMPLE}/swagger/85EA2D` },
+      { name: "JSON", icon: json },
+      { name: "AJAX", icon: javascript },
+      { name: "Axios", icon: `${SIMPLE}/axios/5A29E4` },
+      { name: "Fetch API", icon: `${SIMPLE}/mozilla/ffffff` },
+    ],
+  },
+  {
+    title: "UI & Styling",
+    icon: Palette,
+    skills: [
+      { name: "Responsive Design", icon: responsiveDesign },
+      { name: "Bootstrap", icon: bootstrap },
+      { name: "Tailwind CSS", icon: tailwind },
+      { name: "Shadcn UI", icon: `${SIMPLE}/radixui/ffffff` },
+      { name: "Ant Design", icon: `${DEVICON}/antdesign/antdesign-original.svg` },
+      { name: "Figma", icon: `${SIMPLE}/figma/F24E1E` },
+    ],
+  },
+  {
+    title: "Methodologies & Tools",
+    icon: Tools,
+    skills: [
+      { name: "Git / GitHub", icon: `${SIMPLE}/github/ffffff` },
+      { name: "Vite", icon: `${DEVICON}/vite/vite-original.svg` },
+      { name: "Webpack", icon: `${DEVICON}/webpack/webpack-original.svg` },
+      { name: "Agile / Scrum", icon: `${SIMPLE}/atlassian/0052CC` },
+      { name: "Slack", icon: `${DEVICON}/slack/slack-original.svg` },
+      { name: "Jira", icon: `${DEVICON}/jira/jira-original.svg` },
+      { name: "Monday", icon: monday },
+    ],
+  },
+];
 
 export const Skills = () => {
-  const responsive = {
-    superLargeDesktop: {
-      // the naming can be any, depends on you.
-      breakpoint: { max: 4000, min: 3000 },
-      items: 5
-    },
-    desktop: {
-      breakpoint: { max: 3000, min: 1024 },
-      items: 3
-    },
-    tablet: {
-      breakpoint: { max: 1024, min: 464 },
-      items: 2
-    },
-    mobile: {
-      breakpoint: { max: 464, min: 0 },
-      items: 1
-    }
-  };
-
   return (
     <section className="skill" id="skills">
       <div className="container">
-        <div className="row">
-          <div className="col-12">
-            <div className="skill-bx bx1 wow zoomIn">
-              <h2>Skills</h2>
-              <p>Senior Frontend developer with 4+ years experiance in building <br></br>responsive websites and develop all websites with clean code .</p>
-              <div className="col-12 flex">
-                <div className="item">
-                  <img src={img1} className="xxx" alt="img1" />
-                  <p>Html5</p>
-                </div>
-                <div className="item">
-                  <img src={img2} className="xxx" />
-                  <p>Css3</p>
-                </div>
-                <div className="item">
-                  <img src={img3} className="xxx" />
-                  <p>Bootstrap</p>
-                </div>
-                <div className="item">
-                  <img src={img4}  />
-                  <p>Tailwind Css</p>
-                </div>
-
+        <TrackVisibility partialVisibility>
+          {({ isVisible }) => (
+            <div
+              className={
+                isVisible ? "animate__animated animate__fadeIn" : ""
+              }
+            >
+              <div className="skills-header">
+                <h2>Technical Skills</h2>
+                <p>
+                  Frontend developer with 4+ years of experience building
+                  responsive, high-quality web applications with clean,
+                  maintainable code.
+                </p>
               </div>
-              <div className="col-12 flex">
 
-                <div className="item">
-                  <img src={img5} className="xxx" />
-                  <p>Json</p>
-                </div>
-                <div className="item">
-                  <img src={img6} />
-                  <p>Javascript</p>
-                </div>
-                <div className="item">
-                  <img src={img10} className="xxx" />
-                  <p>Typescript</p>
-                </div>
-                <div className="item">
-                  <img src={img7} className="xxx" />
-                  <p>React Js</p>
-                </div>
-              </div>
-              <div className="col-12 flex">
-                <div className="item">
-                  <img src={img8} className="xxx" />
-                  <p>Redux</p>
-                </div>
-                <div className="item">
-                  <img src={img9} className="xxx" />
-                  <p>Next Js</p>
-                </div>
-                
+              <div className="skills-grid">
+                {skillCategories.map((category) => {
+                  const CategoryIcon = category.icon;
+                  return (
+                    <div className="skill-category-card" key={category.title}>
+                      <div className="skill-category-header">
+                        <span className="skill-category-icon">
+                          <CategoryIcon size={22} />
+                        </span>
+                        <h3>{category.title}</h3>
+                      </div>
+                      <div className="skill-chips">
+                        {category.skills.map((skill) => (
+                          <div className="skill-chip" key={skill.name}>
+                            <img src={skill.icon} alt="" aria-hidden="true" />
+                            <span>{skill.name}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
-
-          </div>
-          <div className="col-12">
-            <div className="skill-bx bx2 wow zoomIn">
-              <h2>What Can I do ?</h2><br />
-              {/* <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.<br></br> Lorem Ipsum has been the industry's standard dummy text.</p> */}
-              <Carousel responsive={responsive} infinite={true} className="owl-carousel owl-theme skill-slider">
-                <div className="item">
-                  <img src={meter1} alt="Image" />
-                  <h5>Create Websites</h5>
-                </div>
-
-                <div className="item">
-                  <img src={meter1} alt="Image" />
-                  <h5>Develop Websites</h5>
-                </div>
-                <div className="item">
-                  <img src={meter2} alt="Image" />
-                  <h5>Create Mobile Application </h5>
-                </div>
-                {/* <div className="item">
-                  <img src={meter2} alt="Image" />
-                  <h5>develop Mobile Application</h5>
-                </div> */}
-              </Carousel>
-            </div>
-
-          </div>
-
-
-
-        </div>
+          )}
+        </TrackVisibility>
       </div>
-      <img className="background-image-left" src={colorSharp} alt="Image" />
+      <img
+        className="background-image-left"
+        src={colorSharp}
+        alt=""
+        aria-hidden="true"
+      />
     </section>
-  )
-}
+  );
+};
