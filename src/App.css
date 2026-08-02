@@ -327,6 +327,16 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
   border-color: transparent;
 }
 
+.mobile-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: default;
+}
+
 /************ Banner Css ************/
 .banner {
   margin-top: 0;
@@ -1094,7 +1104,7 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
     margin-bottom: 20px;
   }
   nav.navbar a.navbar-brand {
-    width:30%;
+    width: 30%;
     padding-left: 10px;
   }
   /* bannar */
