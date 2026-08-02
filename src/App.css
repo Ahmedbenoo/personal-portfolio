@@ -353,9 +353,13 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
   font-size: 65px;
   font-weight: 700;
   letter-spacing: 0.8px;
-  line-height: 1;
+  line-height: 1.1;
   margin-bottom: 20px;
   display: block;
+}
+
+.banner h1 .txt-rotate {
+  display: inline-block;
 }
 
 .banner p {
@@ -1049,6 +1053,18 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
 
 
 @media(max-width:767px) {
+  .container,
+  .container-sm {
+    max-width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .scroll-reveal.reveal-slide-left,
+  .scroll-reveal.reveal-slide-right {
+    transform: translateY(28px);
+  }
+
   .sca {
     transform: scale(2.25);
     margin-left: 30px;
@@ -1083,30 +1099,48 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
   }
   /* bannar */
   .banner {
-    padding: 145px 0 100px 20px;
+    padding: 120px 0 64px;
+    overflow: hidden;
   }
 
   .banner .tagline {
-    font-size: 17px;
+    font-size: 15px;
+    padding: 7px 12px;
   }
 
   .banner h1 {
-    font-size: 40px;
+    font-size: clamp(28px, 8.5vw, 40px);
     font-weight: 600;
-    padding-top: 20px;
+    padding-top: 12px;
+    line-height: 1.2;
+  }
+
+  .banner h1 .txt-rotate {
+    display: block;
+    margin-top: 6px;
+    min-height: 1.2em;
   }
 
   .banner p {
     color: #B8B8B8;
     font-size: 15px;
-    padding-bottom: 20px;
+    padding-bottom: 16px;
+    width: 100%;
   }
 
   .banner img {
-    margin: 20px 0 0px 45px;
-    border-radius: 30px;
+    width: min(88%, 340px);
+    height: auto;
+    margin: 20px auto 0;
+    display: block;
+    border-radius: 24px;
     animation: updown 3s linear infinite;
-}
+  }
+
+  .banner .tagline.down {
+    font-size: 15px;
+    margin-top: 8px;
+  }
 
   /* projects */
   .project p {
@@ -1130,7 +1164,14 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
   }
 
   .contact h2 {
-    padding-left: 15px;
+    padding-left: 0;
+    font-size: 28px;
+  }
+
+  .contact img {
+    width: min(90%, 320px);
+    margin: 0 auto 24px;
+    display: block;
   }
 
   .newsletter-bx {
