@@ -17,9 +17,8 @@ import redux from "../assets/img/redux.png";
 import responsiveDesign from "../assets/img/responsive-design.svg";
 import monday from "../assets/img/monday.svg";
 import colorSharp from "../assets/img/color-sharp.png";
+import { ScrollReveal } from "./ScrollReveal";
 import "../App.css";
-import "animate.css";
-import TrackVisibility from "react-on-screen";
 
 const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons";
 const SIMPLE = "https://cdn.simpleicons.org";
@@ -98,54 +97,61 @@ export const Skills = () => {
   return (
     <section className="skill" id="skills">
       <div className="container">
-        <TrackVisibility partialVisibility>
-          {({ isVisible }) => (
-            <div
-              className={
-                isVisible ? "animate__animated animate__fadeIn" : ""
-              }
-            >
-              <div className="skills-header">
-                <h2>Technical Skills</h2>
-                <p>
-                  Frontend developer with 5+ years of experience building
-                  responsive, high-quality web applications with clean,
-                  maintainable code.
-                </p>
-              </div>
+        <ScrollReveal animation="reveal-fade-up">
+          <div className="skills-header">
+            <h2>Technical Skills</h2>
+            <p>
+              Frontend developer with 5+ years of experience building
+              responsive, high-quality web applications with clean,
+              maintainable code.
+            </p>
+          </div>
+        </ScrollReveal>
 
-              <div className="skills-grid">
-                {skillCategories.map((category) => {
-                  const CategoryIcon = category.icon;
-                  return (
-                    <div className="skill-category-card" key={category.title}>
-                      <div className="skill-category-header">
-                        <span className="skill-category-icon">
-                          <CategoryIcon size={22} />
-                        </span>
-                        <h3>{category.title}</h3>
-                      </div>
-                      <div className="skill-chips">
-                        {category.skills.map((skill) => (
-                          <div className="skill-chip" key={skill.name}>
-                            <img src={skill.icon} alt="" aria-hidden="true" />
-                            <span>{skill.name}</span>
-                          </div>
-                        ))}
-                      </div>
+        <div className="skills-grid">
+          {skillCategories.map((category, index) => {
+            const CategoryIcon = category.icon;
+            return (
+              <ScrollReveal
+                key={category.title}
+                animation="reveal-fade-up"
+                delay={index * 90}
+                className="skill-category-card"
+              >
+                <div className="skill-category-header">
+                  <span className="skill-category-icon">
+                    <CategoryIcon size={22} />
+                  </span>
+                  <h3>{category.title}</h3>
+                </div>
+                <div className="skill-chips">
+                  {category.skills.map((skill) => (
+                    <div className="skill-chip" key={skill.name}>
+                      <img
+                        src={skill.icon}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        decoding="async"
+                        width="22"
+                        height="22"
+                      />
+                      <span>{skill.name}</span>
                     </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-        </TrackVisibility>
+                  ))}
+                </div>
+              </ScrollReveal>
+            );
+          })}
+        </div>
       </div>
       <img
         className="background-image-left"
         src={colorSharp}
         alt=""
         aria-hidden="true"
+        loading="lazy"
+        decoding="async"
       />
     </section>
   );

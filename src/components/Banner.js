@@ -1,9 +1,7 @@
 import { useState, useEffect } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import headerImg from "../assets/img/header-img.svg";
-import { ArrowRightCircle } from 'react-bootstrap-icons';
-import 'animate.css';
-import TrackVisibility from 'react-on-screen';
+import { ScrollReveal } from "./ScrollReveal";
 
 export const Banner = () => {
   const [loopNum, setLoopNum] = useState(0);
@@ -79,24 +77,17 @@ export const Banner = () => {
       <Container>
         <Row className="aligh-items-center">
           <Col xs={12} md={6} xl={7}>
-            <TrackVisibility>
-              {({ isVisible }) =>
-                <div className={isVisible ? "animate__animated animate__fadeIn" : ""}>
+            <ScrollReveal animation="reveal-slide-right">
                   <span className="tagline smal">Welcome to my Portfolio</span>
                   <h1>{`Hi! I'm Ahmed Fathy`} <span className="txt-rotate" data-rotate='[ "Frontend Developer", "Frontend Designer"]'><span className="wrap">{text}</span></span></h1>
                   <p>Welcome to my personal portfolio , I'm really very happy for you to visit my portfolio website and hoping you like my portfolio</p>
-                  {/* <button onClick={() => onUpdateActiveLink('projects')}>Let’s Connect <ArrowRightCircle size={25} /></button> */}
                   <span className="tagline down" onClick={downloadCv}>Download CV</span>
-                </div>}
-            </TrackVisibility>
+            </ScrollReveal>
           </Col>
           <Col xs={12} md={6} xl={5}>
-            <TrackVisibility>
-              {({ isVisible }) =>
-                <div className={isVisible ? "" : ""}>
-                  <img src={headerImg} alt="Portfolio illustration" />
-                </div>}
-            </TrackVisibility>
+            <ScrollReveal animation="reveal-slide-left" delay={150}>
+                  <img src={headerImg} alt="Portfolio illustration" decoding="async" fetchPriority="high" />
+            </ScrollReveal>
           </Col>
         </Row>
       </Container>

@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import contactImg from "../assets/img/contact-img.svg";
-import 'animate.css';
-import TrackVisibility from 'react-on-screen';
+import { ScrollReveal } from "./ScrollReveal";
 import React, { useRef } from 'react';
 import emailjs from '@emailjs/browser';
 
@@ -64,16 +63,13 @@ export const Contact = () => {
       <Container>
         <Row className="align-items-center">
           <Col size={12} md={6}>
-            <TrackVisibility>
-              {({ isVisible }) =>
-                <img className={isVisible ? "animate__animated animate__zoomIn" : ""} src={contactImg} alt="Contact Us" />
-              }
-            </TrackVisibility>
+            <ScrollReveal animation="reveal-scale">
+                <img src={contactImg} alt="Contact Us" loading="lazy" decoding="async" />
+            </ScrollReveal>
           </Col>
           <Col size={12} md={6}>
-            <TrackVisibility>
-              {({ isVisible }) =>
-                <div className={isVisible ? "animate__animated animate__fadeIn" : ""}>
+            <ScrollReveal animation="reveal-slide-right" delay={120}>
+                <div>
                   <h2>Get In Touch</h2>
                   <form action="https://formspree.io/f/mayrqgde" method="POST">
                     <Row>
@@ -96,8 +92,8 @@ export const Contact = () => {
 
                     </Row>
                   </form>
-                </div>}
-            </TrackVisibility>
+                </div>
+            </ScrollReveal>
           </Col>
         </Row>
       </Container>

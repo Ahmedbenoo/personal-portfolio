@@ -18,8 +18,7 @@ import colorSharp2 from "../assets/img/color-sharp2.png";
 import arcadia from "../assets/img/arcadia2.png"
 import organic from "../assets/img/organic.png"
 
-import 'animate.css';
-import TrackVisibility from 'react-on-screen';
+import { ScrollReveal } from './ScrollReveal';
 // import contents from './content';
 export const Projects = () => {
 
@@ -178,77 +177,58 @@ export const Projects = () => {
       <Container>
         <Row>
           <Col size={12}>
-            <TrackVisibility>
-              {({ isVisible }) =>
-                <div className={isVisible ? "animate__animated animate__fadeIn" : ""}>
-                  <h2>Projects</h2><br />
-                  {/* <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p> */}
-                  <Tab.Container id="projects-tabs" defaultActiveKey="first">
-                    <Nav variant="pills" className="nav-pills mb-5 justify-content-center align-items-center" id="pills-tab">
-                      <Nav.Item>
-                        <Nav.Link eventKey="first">All Projects</Nav.Link>
-                      </Nav.Item>
-                      <Nav.Item>
-                        <Nav.Link eventKey="second">Live Projects</Nav.Link>
-                      </Nav.Item>
-                      <Nav.Item>
-                        <Nav.Link eventKey="third">Other Projects</Nav.Link>
-                      </Nav.Item>
-                    </Nav>
+            <ScrollReveal animation="reveal-fade-up">
+              <h2>Projects</h2>
+              <br />
+              <Tab.Container id="projects-tabs" defaultActiveKey="first">
+                <Nav variant="pills" className="nav-pills mb-5 justify-content-center align-items-center" id="pills-tab">
+                  <Nav.Item>
+                    <Nav.Link eventKey="first">All Projects</Nav.Link>
+                  </Nav.Item>
+                  <Nav.Item>
+                    <Nav.Link eventKey="second">Live Projects</Nav.Link>
+                  </Nav.Item>
+                  <Nav.Item>
+                    <Nav.Link eventKey="third">Other Projects</Nav.Link>
+                  </Nav.Item>
+                </Nav>
 
-                    <Tab.Content id="slideInUp" className={isVisible ? "animate__animated animate__slideInUp" : ""}>
-                      <Tab.Pane eventKey="first">
-                        <Row>
-                          {
-                            projects.map((project, index) => {
-                              return (
-                                <ProjectCard
-                                  key={index}
-                                  {...project}
-                                />
-                              )
-                            })
-                          }
-                        </Row>
-                      </Tab.Pane>
-                      <Tab.Pane eventKey="second">
-                        <Row>
-                          {
-                            projects2.map((project, index2) => {
-                              return (
-                                <ProjectCard
-                                  key={index2}
-                                  {...project}
-                                />
-                              )
-                            })
-                          }
-                        </Row>
-                      </Tab.Pane>
-                      <Tab.Pane eventKey="third">
-                        <Row>
-                          {
-                            projects3.map((project, index) => {
-                              return (
-                                <ProjectCard
-                                  key={index}
-                                  {...project}
-                                />
-                              )
-                            })
-                          }
-                        </Row>
-                      </Tab.Pane>
-                    </Tab.Content>
-
-
-                  </Tab.Container>
-                </div>}
-            </TrackVisibility>
+                <Tab.Content id="slideInUp">
+                  <Tab.Pane eventKey="first">
+                    <Row>
+                      {projects.map((project, index) => (
+                        <ProjectCard key={index} {...project} />
+                      ))}
+                    </Row>
+                  </Tab.Pane>
+                  <Tab.Pane eventKey="second">
+                    <Row>
+                      {projects2.map((project, index2) => (
+                        <ProjectCard key={index2} {...project} />
+                      ))}
+                    </Row>
+                  </Tab.Pane>
+                  <Tab.Pane eventKey="third">
+                    <Row>
+                      {projects3.map((project, index) => (
+                        <ProjectCard key={index} {...project} />
+                      ))}
+                    </Row>
+                  </Tab.Pane>
+                </Tab.Content>
+              </Tab.Container>
+            </ScrollReveal>
           </Col>
         </Row>
       </Container>
-      <img className="background-image-right" src={colorSharp2} alt="background-image-right"></img>
+      <img
+        className="background-image-right"
+        src={colorSharp2}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+      />
     </section>
-  )
-}
+  );
+};
