@@ -1,17 +1,19 @@
-import { Col } from "react-bootstrap";
+import { BoxArrowUpRight } from "react-bootstrap-icons";
 
-export const ProjectCard = ({ title, description, imgUrl,url }) => {
+export const ProjectCard = ({ title, description, imgUrl, url }) => {
   return (
-    <Col size={12} sm={6} md={4}>
-      <div className="proj-imgbx">
-        <img src={imgUrl} alt={title} loading="lazy" decoding="async" />
-        <a href={url} target="_blank" rel="noreferrer">
-        <div className="proj-txtx">
-          <h4>{title}</h4>
-          <span>{description}</span>
-        </div>
-        </a>
+    <a className="project-card" href={url} target="_blank" rel="noreferrer">
+      <div className="project-card-media">
+        <img src={imgUrl} alt="" loading="lazy" decoding="async" />
       </div>
-    </Col>
-  )
-}
+      <div className="project-card-body">
+        <h3>{title}</h3>
+        {description ? <p>{description}</p> : null}
+        <span className="project-card-cta">
+          View project
+          <BoxArrowUpRight size={13} aria-hidden="true" />
+        </span>
+      </div>
+    </a>
+  );
+};

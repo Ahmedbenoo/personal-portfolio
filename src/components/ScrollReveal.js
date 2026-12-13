@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 
 export const ScrollReveal = ({
@@ -7,11 +9,13 @@ export const ScrollReveal = ({
   className = "",
   as: Tag = "div",
   once = true,
+  eager = false,
 }) => {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(eager);
 
   useEffect(() => {
+    if (eager) return undefined;
     const element = ref.current;
     if (!element) return;
 
@@ -29,7 +33,7 @@ export const ScrollReveal = ({
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, [once]);
+  }, [once, eager]);
 
   return (
     <Tag
