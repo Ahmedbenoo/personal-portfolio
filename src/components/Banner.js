@@ -9,7 +9,7 @@ export const Banner = () => {
   const [isDeleting, setIsDeleting] = useState(false);
   const [text, setText] = useState("");
   const [delta, setDelta] = useState(250);
-  const toRotate = ["Frontend Developer", "Frontend Designer"];
+  const toRotate = ["Frontend Developer"];
   const period = 1000;
 
   useEffect(() => {
@@ -60,7 +60,7 @@ export const Banner = () => {
               <span className="tagline smal">Welcome to my Portfolio</span>
               <h1>
                 {`Hi! I'm Ahmed Fathy`}{" "}
-                <span className="txt-rotate" data-rotate='[ "Frontend Developer", "Frontend Designer"]'>
+                <span className="txt-rotate" data-rotate='[ "Frontend Developer"]'>
                   <span className="wrap">{text}</span>
                 </span>
               </h1>

@@ -368,7 +368,15 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
 }
 
 .banner h1 .txt-rotate {
-  display: inline-block;
+  display: block;
+  margin-top: 8px;
+  min-height: 1.15em;
+}
+
+@media (min-width: 768px) {
+  .banner h1 .txt-rotate {
+    white-space: nowrap;
+  }
 }
 
 .banner p {
@@ -377,6 +385,11 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
   letter-spacing: 0.8px;
   line-height: 1.5em;
   width: 96%;
+}
+
+.banner .tagline.down {
+  margin-top: 28px;
+  margin-bottom: 0;
 }
 
 .banner button {
@@ -1247,6 +1260,7 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
     display: block;
     margin-top: 6px;
     min-height: 1.2em;
+    white-space: normal;
   }
 
   .banner p {
@@ -1267,7 +1281,7 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
 
   .banner .tagline.down {
     font-size: 15px;
-    margin-top: 8px;
+    margin-top: 22px;
   }
 
   form {
